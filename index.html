@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GestionAgua — Software para distribuidoras y repartos de agua en Chile</title>
+<meta name="description" content="Ordena tus pedidos, rutas y cobros de agua en un solo lugar. Software en la nube para distribuidoras de bidones y botellones: clientes, rutas de reparto, cobro por WhatsApp, reportes y control de stock. Prueba gratis 14 días.">
+<link rel="canonical" href="https://gestionaagua.cl/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="GestionAgua">
+<meta property="og:title" content="GestionAgua — Ordena tus pedidos, rutas y cobros de agua">
+<meta property="og:description" content="Software en la nube para distribuidoras de agua en bidones y botellones. Clientes, rutas, cobro por WhatsApp, reportes y stock. Prueba gratis 14 días, sin tarjeta.">
+<meta property="og:url" content="https://gestionaagua.cl/">
+<meta property="og:image" content="https://gestionaagua.cl/og.png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GestionAgua — Software para distribuidoras de agua">
+<meta name="twitter:description" content="Ordena tus pedidos, rutas y cobros de agua en un solo lugar. Prueba gratis 14 días, sin tarjeta.">
+<meta name="twitter:image" content="https://gestionaagua.cl/og.png">
+
+<meta name="theme-color" content="#0ea5e9">
+
+<!-- Favicon: gota de agua en SVG inline -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2Z'/%3E%3Cellipse cx='12' cy='19' rx='3' ry='4' fill='%23fff' opacity='0.35'/%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --sky-50:#f0f9ff;
+    --sky-100:#e0f2fe;
+    --sky-200:#bae6fd;
+    --sky-300:#7dd3fc;
+    --sky-400:#38bdf8;
+    --sky-500:#0ea5e9;
+    --sky-600:#0284c7;
+    --sky-700:#0369a1;
+    --sky-800:#075985;
+    --sky-900:#0c4a6e;
+    --ink:#0f2740;
+    --slate:#5b7183;
+    --slate-light:#8aa0b0;
+    --white:#ffffff;
+    --line:#e2eef6;
+    --shadow-sm:0 1px 2px rgba(15,39,64,.06),0 1px 3px rgba(15,39,64,.08);
+    --shadow-md:0 10px 30px -12px rgba(3,105,161,.28);
+    --shadow-lg:0 30px 60px -20px rgba(3,105,161,.35);
+    --radius:16px;
+    --radius-sm:12px;
+    --radius-lg:24px;
+    --wrap:1140px;
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ul{list-style:none}
+
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+  /* ---------- Botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:600;font-size:1rem;line-height:1;
+    padding:14px 24px;border-radius:999px;border:1px solid transparent;
+    cursor:pointer;transition:transform .15s ease,box-shadow .2s ease,background .2s ease;
+    white-space:nowrap;text-align:center;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--sky-400),var(--sky-600));
+    color:#fff;box-shadow:0 8px 20px -6px rgba(2,132,199,.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(2,132,199,.6)}
+  .btn-secondary{
+    background:var(--white);color:var(--sky-700);border-color:var(--sky-200);
+    box-shadow:var(--shadow-sm);
+  }
+  .btn-secondary:hover{transform:translateY(-2px);border-color:var(--sky-300);background:var(--sky-50)}
+  .btn-ghost{background:transparent;color:var(--sky-700)}
+  .btn-lg{padding:17px 34px;font-size:1.08rem}
+  .btn-block{width:100%}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  header.scrolled{border-color:var(--line);box-shadow:0 4px 20px -12px rgba(15,39,64,.25)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.28rem;color:var(--ink);letter-spacing:-.02em}
+  .logo .drop{width:30px;height:30px;flex-shrink:0}
+  .logo b{color:var(--sky-600)}
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a.link{
+    padding:9px 15px;border-radius:999px;color:var(--slate);font-weight:500;font-size:.97rem;
+    transition:color .15s,background .15s;
+  }
+  .nav-links a.link:hover{color:var(--sky-700);background:var(--sky-50)}
+  .nav-cta{margin-left:8px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+
+  /* ---------- Secciones ---------- */
+  section{position:relative}
+  .sec{padding:88px 0}
+  .sec-tight{padding:64px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--sky-600);background:var(--sky-50);
+    padding:7px 14px;border-radius:999px;border:1px solid var(--sky-100);margin-bottom:18px;
+  }
+  h1,h2,h3{letter-spacing:-.025em;line-height:1.12;color:var(--ink)}
+  h2.title{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;margin-bottom:16px}
+  .sec-head{max-width:640px;margin:0 auto 52px;text-align:center}
+  .sec-head p{font-size:1.12rem;color:var(--slate)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:130px 0 80px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 520px at 78% -8%,var(--sky-100),transparent 60%),
+      radial-gradient(760px 480px at 8% 10%,#eef8ff,transparent 55%),
+      linear-gradient(180deg,#f7fcff,#ffffff);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem);font-weight:850;letter-spacing:-.035em}
+  .hero h1 .grad{
+    background:linear-gradient(120deg,var(--sky-500),var(--sky-700));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero p.lead{font-size:1.22rem;color:var(--slate);margin:22px 0 32px;max-width:520px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:20px;display:flex;align-items:center;gap:9px;color:var(--slate);font-size:.95rem}
+  .hero-note svg{color:var(--sky-500);flex-shrink:0}
+
+  /* burbujas decorativas */
+  .bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),var(--sky-200));opacity:.5;pointer-events:none;animation:float 7s ease-in-out infinite}
+  .bubble.b1{width:90px;height:90px;top:14%;right:6%;animation-delay:0s}
+  .bubble.b2{width:46px;height:46px;top:62%;right:20%;animation-delay:1.5s}
+  .bubble.b3{width:26px;height:26px;top:34%;right:40%;animation-delay:3s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+  /* ---------- Mockup celular ---------- */
+  .phone-wrap{display:flex;justify-content:center;position:relative}
+  .phone{
+    width:290px;max-width:78vw;background:#0f2740;border-radius:42px;padding:12px;
+    box-shadow:var(--shadow-lg),0 0 0 2px rgba(15,39,64,.06);position:relative;
+  }
+  .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#0f2740;border-radius:0 0 14px 14px;z-index:3}
+  .phone-screen{background:var(--sky-50);border-radius:31px;overflow:hidden;height:590px;position:relative}
+  .app-top{background:linear-gradient(135deg,var(--sky-500),var(--sky-700));color:#fff;padding:38px 18px 16px;border-radius:0 0 20px 20px}
+  .app-top .app-h{display:flex;align-items:center;justify-content:space-between}
+  .app-top .app-h b{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:6px}
+  .app-top .app-h .av{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+  .app-top .app-sub{font-size:.78rem;opacity:.9;margin-top:3px}
+  .app-stats{display:flex;gap:8px;margin-top:14px}
+  .app-stat{flex:1;background:rgba(255,255,255,.15);border-radius:12px;padding:9px 10px}
+  .app-stat .n{font-size:1.15rem;font-weight:800;line-height:1}
+  .app-stat .l{font-size:.62rem;opacity:.9;margin-top:3px}
+  .app-body{padding:14px}
+  .app-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--slate-light);margin:2px 0 9px}
+  .app-card{background:#fff;border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 3px 10px -6px rgba(15,39,64,.2);display:flex;align-items:center;gap:11px}
+  .app-card .pin{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;background:var(--sky-100);color:var(--sky-700)}
+  .app-card .info{flex:1;min-width:0}
+  .app-card .info .t{font-size:.82rem;font-weight:700;color:var(--ink)}
+  .app-card .info .d{font-size:.68rem;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:#dcfce7;color:#15803d}
+  .badge.wait{background:#fef9c3;color:#a16207}
+  .badge.pay{background:var(--sky-100);color:var(--sky-700)}
+  .app-wa{margin-top:6px;background:#25D366;color:#fff;border-radius:12px;padding:11px;text-align:center;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 6px 14px -6px rgba(37,211,102,.6)}
+
+  /* ---------- Barra de confianza ---------- */
+  .trust{background:var(--ink);color:#cfe3f2}
+  .trust .wrap{display:flex;align-items:center;justify-content:center;gap:14px 40px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+  .trust .item{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1rem}
+  .trust .item svg{color:var(--sky-300);flex-shrink:0}
+  .trust .dot{width:5px;height:5px;border-radius:50%;background:var(--sky-500);opacity:.6}
+
+  /* ---------- Problema → Solución ---------- */
+  .ps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .ps-card{
+    background:linear-gradient(180deg,#fff,var(--sky-50));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;
+  }
+  .ps-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .ps-pain{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+  .ps-pain .x{width:34px;height:34px;border-radius:10px;background:#fee2e2;color:#dc2626;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800}
+  .ps-pain .txt{font-weight:700;font-size:1.08rem;color:var(--ink);padding-top:4px}
+  .ps-sol{display:flex;align-items:flex-start;gap:12px;padding-top:16px;border-top:1px dashed var(--sky-200)}
+  .ps-sol .c{width:34px;height:34px;border-radius:10px;background:#dcfce7;color:#16a34a;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ps-sol .txt{color:var(--slate);padding-top:5px}
+  .ps-sol .txt b{color:var(--ink)}
+
+  /* ---------- Funciones ---------- */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feat{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;
+    box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden;
+  }
+  .feat::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--sky-400),var(--sky-600));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .feat:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--sky-200)}
+  .feat:hover::after{transform:scaleX(1)}
+  .feat .ico{
+    width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+    background:linear-gradient(135deg,var(--sky-100),var(--sky-200));color:var(--sky-700);
+  }
+  .feat h3{font-size:1.18rem;font-weight:700;margin-bottom:8px}
+  .feat p{color:var(--slate);font-size:.98rem}
+
+  /* ---------- Cómo funciona ---------- */
+  .steps{background:linear-gradient(180deg,var(--sky-50),#fff)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+  .step{text-align:center;position:relative;padding:8px}
+  .step .num{
+    width:66px;height:66px;margin:0 auto 20px;border-radius:50%;
+    background:linear-gradient(135deg,var(--sky-500),var(--sky-700));color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;
+    box-shadow:0 12px 24px -10px rgba(2,132,199,.6);position:relative;z-index:2;
+  }
+  .step h3{font-size:1.2rem;margin-bottom:8px}
+  .step p{color:var(--slate);max-width:280px;margin:0 auto}
+  .step-line{position:absolute;top:33px;left:16.6%;right:16.6%;height:2px;background:repeating-linear-gradient(90deg,var(--sky-300) 0 8px,transparent 8px 16px);z-index:1}
+
+  /* ---------- Planes ---------- */
+  .plans{background:var(--sky-50)}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .plan{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px 28px;
+    display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;position:relative;
+  }
+  .plan:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+  .plan.pop{border:2px solid var(--sky-500);box-shadow:var(--shadow-lg);transform:scale(1.03)}
+  .plan.pop:hover{transform:scale(1.03) translateY(-5px)}
+  .plan .tag{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,var(--sky-500),var(--sky-700));color:#fff;
+    font-size:.76rem;font-weight:700;padding:6px 16px;border-radius:999px;letter-spacing:.03em;white-space:nowrap;
+    box-shadow:0 8px 18px -6px rgba(2,132,199,.6);
+  }
+  .plan .pname{font-size:1.28rem;font-weight:800;margin-bottom:4px}
+  .plan .pdesc{color:var(--slate);font-size:.9rem;min-height:40px}
+  .plan .price{margin:18px 0 4px;display:flex;align-items:baseline;gap:4px}
+  .plan .price .amt{font-size:2.5rem;font-weight:850;letter-spacing:-.03em;color:var(--ink)}
+  .plan .price .per{color:var(--slate);font-weight:600;font-size:1rem}
+  .plan .pnote{font-size:.82rem;color:var(--sky-700);font-weight:600;margin-bottom:22px}
+  .plan .feats{flex:1;margin-bottom:24px}
+  .plan .feats li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:.94rem;color:var(--slate)}
+  .plan .feats li svg{color:var(--sky-500);flex-shrink:0;margin-top:3px}
+  .plan .feats li b{color:var(--ink);font-weight:700}
+  .plan .feats li.head{font-weight:700;color:var(--ink);font-size:.86rem;text-transform:uppercase;letter-spacing:.04em;padding-bottom:2px}
+  .plans-extra{text-align:center;margin-top:32px}
+  .plans-extra .box{
+    display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px dashed var(--sky-300);
+    border-radius:999px;padding:12px 22px;font-weight:600;color:var(--ink);box-shadow:var(--shadow-sm);flex-wrap:wrap;justify-content:center;
+  }
+  .plans-extra .box svg{color:var(--sky-500)}
+  .plans-extra .box .amt{color:var(--sky-700);font-weight:800}
+  .billing-note{text-align:center;margin-top:14px;color:var(--slate);font-size:.95rem}
+  .billing-note b{color:var(--sky-700)}
+
+  /* ---------- Testimonios ---------- */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .test{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+  }
+  .test:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .test .stars{color:#f5b301;margin-bottom:14px;letter-spacing:2px}
+  .test .quote{font-size:1.02rem;color:var(--ink);flex:1;margin-bottom:20px}
+  .test .who{display:flex;align-items:center;gap:12px}
+  .test .who .av{
+    width:46px;height:46px;border-radius:50%;flex-shrink:0;font-weight:800;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1.05rem;
+    background:linear-gradient(135deg,var(--sky-400),var(--sky-700));
+  }
+  .test .who .nm{font-weight:700;font-size:.98rem}
+  .test .who .ci{font-size:.86rem;color:var(--slate)}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+  .faq[open]{border-color:var(--sky-200);box-shadow:var(--shadow-sm)}
+  .faq summary{
+    list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    font-weight:700;font-size:1.05rem;color:var(--ink);
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:var(--sky-50);color:var(--sky-600);display:flex;align-items:center;justify-content:center;transition:transform .25s,background .2s;font-size:1.3rem;line-height:1}
+  .faq[open] summary .plus{transform:rotate(45deg);background:var(--sky-500);color:#fff}
+  .faq .ans{padding:0 22px 22px;color:var(--slate);font-size:1rem}
+
+  /* ---------- CTA final ---------- */
+  .cta-final{
+    background:linear-gradient(135deg,var(--sky-600),var(--sky-800));color:#fff;
+    border-radius:var(--radius-lg);padding:64px 40px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-final::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.08);top:-120px;right:-80px}
+  .cta-final::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06);bottom:-100px;left:-60px}
+  .cta-final h2{color:#fff;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:850;position:relative}
+  .cta-final p{color:#dbeefb;font-size:1.15rem;margin:16px auto 30px;max-width:540px;position:relative}
+  .cta-final .btn-primary{background:#fff;color:var(--sky-700);position:relative}
+  .cta-final .btn-primary:hover{background:var(--sky-50)}
+  .cta-final .mini{margin-top:18px;font-size:.9rem;color:#cfe6f7;position:relative}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#a9c3d6;padding:56px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer .logo{color:#fff}
+  footer .logo b{color:var(--sky-300)}
+  .foot-about{margin-top:16px;max-width:320px;font-size:.95rem;color:#8fabbf}
+  .foot-col h4{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:.05em}
+  .foot-col a{display:block;padding:6px 0;color:#a9c3d6;font-size:.96rem;transition:color .15s}
+  .foot-col a:hover{color:var(--sky-300)}
+  .foot-col a svg{vertical-align:-3px;margin-right:8px;color:var(--sky-400)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.9rem;color:#7e9bb0}
+
+  /* WhatsApp float */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -8px rgba(37,211,102,.7);transition:transform .2s;color:#fff}
+  .wa-float:hover{transform:scale(1.08)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;text-align:center;gap:40px}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .hero-actions{justify-content:center}
+    .hero-note{justify-content:center}
+    .feat-grid,.steps-grid,.plan-grid,.test-grid{grid-template-columns:1fr 1fr}
+    .plan.pop{transform:none}
+    .plan.pop:hover{transform:translateY(-5px)}
+    .step-line{display:none}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;top:68px;left:0;right:0;background:rgba(255,255,255,.98);backdrop-filter:blur(12px);
+      flex-direction:column;align-items:stretch;gap:4px;padding:16px 20px 24px;
+      border-bottom:1px solid var(--line);box-shadow:0 20px 30px -18px rgba(15,39,64,.3);
+      transform:translateY(-140%);transition:transform .3s ease;
+    }
+    .nav-links.open{transform:translateY(0)}
+    .nav-links a.link{padding:13px 15px;font-size:1.05rem}
+    .nav-cta{margin:6px 0 0}
+    .burger{display:flex}
+    .feat-grid,.steps-grid,.plan-grid,.test-grid,.ps-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:28px}
+    .sec{padding:64px 0}
+    .hero{padding:112px 0 64px}
+    .cta-final{padding:48px 22px}
+    .trust .dot{display:none}
+  }
+  @media (max-width:400px){
+    .hero-actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="GestionAgua inicio">
+      <svg class="drop" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>
+        <path fill="url(#lg)" d="M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2Z"/>
+        <ellipse cx="12" cy="19" rx="3" ry="4" fill="#fff" opacity="0.35"/>
+      </svg>
+      Gestion<b>Agua</b>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#funciones" class="link">Funciones</a>
+      <a href="#planes" class="link">Planes</a>
+      <a href="#preguntas" class="link">Preguntas</a>
+      <a href="https://app.gestionaagua.cl" class="btn btn-primary nav-cta">Prueba gratis</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">💧 Software para distribuidoras de agua</span>
+      <h1>Ordena tus pedidos, rutas y cobros de agua en <span class="grad">un solo lugar</span></h1>
+      <p class="lead">Deja el cuaderno y el Excel desordenado. GestionAgua te ayuda a vender más, cobrar más rápido y controlar tu stock y tus repartidores, todo desde tu celular.</p>
+      <div class="hero-actions">
+        <a href="https://app.gestionaagua.cl" class="btn btn-primary btn-lg">Empieza gratis 14 días</a>
+        <a href="#planes" class="btn btn-secondary btn-lg">Ver planes</a>
+      </div>
+      <div class="hero-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        Sin tarjeta de crédito · Cancela cuando quieras
+      </div>
+    </div>
+
+    <!-- Mockup celular -->
+    <div class="phone-wrap">
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="app-top">
+            <div class="app-h">
+              <b>💧 Ruta de hoy</b>
+              <span class="av">JP</span>
+            </div>
+            <div class="app-sub">Martes 26 · Repartidor: Juan P.</div>
+            <div class="app-stats">
+              <div class="app-stat"><div class="n">18</div><div class="l">Entregas</div></div>
+              <div class="app-stat"><div class="n">$214k</div><div class="l">Cobrado</div></div>
+              <div class="app-stat"><div class="n">12</div><div class="l">Bidones dev.</div></div>
+            </div>
+          </div>
+          <div class="app-body">
+            <div class="app-label">Próximas entregas</div>
+            <div class="app-card">
+              <span class="pin">📍</span>
+              <div class="info"><div class="t">Rosa Fuentes</div><div class="d">Los Aromos 234 · Maipú</div></div>
+              <span class="badge wait">Pedido</span>
+            </div>
+            <div class="app-card">
+              <span class="pin">📍</span>
+              <div class="info"><div class="t">Almacén Don Lucho</div><div class="d">Pack 4 bidones · Efectivo</div></div>
+              <span class="badge ok">Entregado</span>
+            </div>
+            <div class="app-card">
+              <span class="pin">📍</span>
+              <div class="info"><div class="t">Marta Soto</div><div class="d">Av. Central 98 · Transferencia</div></div>
+              <span class="badge pay">Pagado</span>
+            </div>
+            <div class="app-wa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.2.9 1.6.9 1.9.8.2-.1.4-.5.6-.8.2-.3.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.3.1.7-.1 1.3Z"/></svg>
+              Cobrar por WhatsApp
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BARRA DE CONFIANZA ============ -->
+<div class="trust">
+  <div class="wrap">
+    <div class="item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      Sin instalar nada
+    </div>
+    <span class="dot"></span>
+    <div class="item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+      Desde tu celular
+    </div>
+    <span class="dot"></span>
+    <div class="item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/></svg>
+      Tus datos seguros
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROBLEMA → SOLUCIÓN ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">El día a día del reparto</span>
+      <h2 class="title">Si esto te suena, te entendemos</h2>
+      <p>Manejar una distribuidora de agua con cuaderno y WhatsApp suelto se vuelve un caos. Así lo ordena GestionAgua.</p>
+    </div>
+    <div class="ps-grid">
+      <div class="ps-card">
+        <div class="ps-pain"><span class="x">✕</span><span class="txt">"No sé cuánto me deben ni quién ya pagó."</span></div>
+        <div class="ps-sol"><span class="c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><b>Pedidos con estados claros:</b> Pedido → Entregado → Pagado, con monto y método de pago. Siempre sabes quién debe.</span></div>
+      </div>
+      <div class="ps-card">
+        <div class="ps-pain"><span class="x">✕</span><span class="txt">"Pierdo ventas porque no encuentro los datos del cliente."</span></div>
+        <div class="ps-sol"><span class="c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><b>Clientes con varias direcciones</b> y búsqueda por nombre o teléfono. En segundos tienes dirección, comuna y observaciones.</span></div>
+      </div>
+      <div class="ps-card">
+        <div class="ps-pain"><span class="x">✕</span><span class="txt">"El camión sale y no sé qué llevó ni qué volvió."</span></div>
+        <div class="ps-sol"><span class="c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><b>Control de carga del camión:</b> cuánto salió, cuánto se vendió y cuánto reponer por cada insumo. Cero descuadres.</span></div>
+      </div>
+      <div class="ps-card">
+        <div class="ps-pain"><span class="x">✕</span><span class="txt">"Cobrar por WhatsApp me toma un montón de tiempo."</span></div>
+        <div class="ps-sol"><span class="c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span><span class="txt"><b>Cobro por WhatsApp con un clic:</b> abre el chat con el mensaje listo. Usa plantillas y cobra al toque.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNCIONES ============ -->
+<section class="sec" id="funciones" style="background:linear-gradient(180deg,#fff,var(--sky-50))">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Todo lo que necesitas</span>
+      <h2 class="title">Funciones pensadas para el rubro del agua</h2>
+      <p>Desde el primer pedido hasta el cobro final, GestionAgua acompaña cada paso de tu distribuidora.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>Clientes y direcciones</h3>
+        <p>Cada cliente con múltiples direcciones (dirección, comuna, observaciones) y búsqueda instantánea por nombre o teléfono.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2L7 6H4a1 1 0 0 0-1 1l1.5 12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2L21 7a1 1 0 0 0-1-1h-3l-2-4z"/><path d="M9 10a3 3 0 0 0 6 0"/></svg></div>
+        <h3>Pedidos y venta rápida</h3>
+        <p>Registra pedidos con estados y método de pago, o haz una venta rápida sin registrar cliente. Productos que se arman con varios insumos (ej: pack de 4 bidones).</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h3>Rutas y carga del camión</h3>
+        <p>Arma la ruta del día con repartidor asignado y orden de entrega arrastrable. Controla la carga inicial: cuánto salió, cuánto se vendió y cuánto reponer.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Z"/></svg></div>
+        <h3>Cobro por WhatsApp</h3>
+        <p>Cobra con un clic: se abre el chat con el mensaje listo. Personaliza tus plantillas y agiliza cada cobro sin escribir de nuevo.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></svg></div>
+        <h3>Reportes y costos</h3>
+        <p>Reportes filtrables por fecha, estado o cliente con descarga en CSV/Excel. Módulo de costos con costos por repartidor para saber tu margen real.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11l-3 3-1.5-1.5"/></svg></div>
+        <h3>Repartidores y roles</h3>
+        <p>Multiusuario con roles (Administrador, Operador, Repartidor), resumen de entregas por repartidor y aislamiento seguro de datos por empresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="sec steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Fácil de empezar</span>
+      <h2 class="title">Tu operación ordenada en 3 pasos</h2>
+      <p>Sin manuales eternos ni instalaciones. Entras y en minutos ya estás trabajando.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Registra clientes y productos</h3>
+        <p>Carga tus clientes con sus direcciones y arma tu catálogo de productos e insumos.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Arma la ruta del día</h3>
+        <p>Asigna repartidor, ordena las entregas arrastrando y define la carga del camión.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Entrega, cobra y controla</h3>
+        <p>Marca entregas, cobra por WhatsApp al instante y controla tu stock en tiempo real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANES ============ -->
+<section class="sec plans" id="planes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Planes y precios</span>
+      <h2 class="title">Elige el plan para tu distribuidora</h2>
+      <p>Precios claros en pesos chilenos, facturación mensual. Prueba gratis 14 días, sin tarjeta.</p>
+    </div>
+    <div class="plan-grid">
+
+      <!-- Inicial -->
+      <div class="plan">
+        <div class="pname">Inicial</div>
+        <div class="pdesc">Para partir a ordenar tu reparto sin complicaciones.</div>
+        <div class="price"><span class="amt">$25.000</span><span class="per">/mes</span></div>
+        <div class="pnote">14 días gratis · sin tarjeta</div>
+        <ul class="feats">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><b>1 administrador + 1 repartidor</b></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Hasta <b>500 clientes</b></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Clientes, Productos e Insumos</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Pedidos y venta rápida</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Cobro por WhatsApp</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>App móvil para el repartidor</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Soporte por correo</span></li>
+        </ul>
+        <a href="https://app.gestionaagua.cl" class="btn btn-secondary btn-block">Empezar gratis</a>
+      </div>
+
+      <!-- Pro (Más popular) -->
+      <div class="plan pop">
+        <span class="tag">⭐ Más popular</span>
+        <div class="pname">Pro</div>
+        <div class="pdesc">La opción completa para distribuidoras que están creciendo.</div>
+        <div class="price"><span class="amt">$40.000</span><span class="per">/mes</span></div>
+        <div class="pnote">14 días gratis · sin tarjeta</div>
+        <ul class="feats">
+          <li class="head">Todo lo de Inicial, más:</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Hasta <b>8 usuarios</b> (varios repartidores/operadores)</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Hasta <b>5.000 clientes</b></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><b>Rutas avanzadas</b> con orden arrastrable y control de carga por insumo</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Venta rápida en ruta</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Plantillas de WhatsApp</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Reportes + descarga CSV</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Resumen de entregas por repartidor</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Módulo de costos</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Soporte prioritario por WhatsApp</span></li>
+        </ul>
+        <a href="https://app.gestionaagua.cl" class="btn btn-primary btn-block">Empezar gratis</a>
+      </div>
+
+      <!-- Full -->
+      <div class="plan">
+        <div class="pname">Full</div>
+        <div class="pdesc">Sin límites, para operaciones grandes con varios camiones.</div>
+        <div class="price"><span class="amt">$50.000</span><span class="per">/mes</span></div>
+        <div class="pnote">14 días gratis · sin tarjeta</div>
+        <ul class="feats">
+          <li class="head">Todo lo de Pro, más:</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><b>Usuarios y repartidores ilimitados</b></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><b>Clientes ilimitados</b></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Costos por repartidor</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Roles y permisos completos</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Reportes e históricos avanzados</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Seguridad y aislamiento de datos por empresa</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Onboarding personalizado y soporte dedicado</span></li>
+        </ul>
+        <a href="https://app.gestionaagua.cl" class="btn btn-secondary btn-block">Empezar gratis</a>
+      </div>
+    </div>
+
+    <div class="plans-extra">
+      <div class="box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        ¿Necesitas más repartidores? Súmalos por <span class="amt">$5.000/mes</span> c/u.
+      </div>
+    </div>
+    <p class="billing-note">💙 <b>Paga anual y llévate 2 meses gratis.</b> Todos los planes incluyen 14 días de prueba, sin tarjeta ni permanencia.</p>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIOS ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Historias reales</span>
+      <h2 class="title">Distribuidoras que ya se ordenaron</h2>
+      <p>Dueños de todo Chile que dejaron el cuaderno y hoy trabajan más tranquilos.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Antes andaba con el cuaderno para todos lados y siempre se me perdía algún cobro. Ahora el repartidor marca todo desde el celular y yo veo la plata al día. Recuperé como tres horas diarias."</p>
+        <div class="who">
+          <span class="av">CM</span>
+          <div><div class="nm">Carlos Muñoz</div><div class="ci">Distribuidora El Manantial · Rancagua</div></div>
+        </div>
+      </div>
+      <div class="test">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Lo mejor es el cobro por WhatsApp. Aprieto un botón y le llega el mensaje al cliente al tiro. La gente paga mucho más rápido y ya casi no tengo deudores colgados."</p>
+        <div class="who">
+          <span class="av">PV</span>
+          <div><div class="nm">Paola Vega</div><div class="ci">Agua Pura Vega · La Serena</div></div>
+        </div>
+      </div>
+      <div class="test">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Tengo dos camiones y con el control de carga sé exactamente qué salió y qué volvió cada día. Se acabaron los descuadres de bidones. Para mi negocio fue un antes y un después."</p>
+        <div class="who">
+          <span class="av">JT</span>
+          <div><div class="nm">Jorge Tapia</div><div class="ci">Reparto Aguas del Sur · Puerto Montt</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="preguntas" style="background:linear-gradient(180deg,var(--sky-50),#fff)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="title">Resolvemos tus dudas</h2>
+      <p>Y si te queda alguna, escríbenos por WhatsApp y te respondemos al tiro.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>¿Necesito instalar algo? <span class="plus">+</span></summary>
+        <div class="ans">Nada. GestionAgua es 100% en la nube: entras desde el navegador de tu celular o computador con tu usuario y contraseña. No ocupas espacio ni tienes que actualizar nada, siempre tienes la última versión.</div>
+      </details>
+      <details class="faq">
+        <summary>¿Sirve en el celular del repartidor? <span class="plus">+</span></summary>
+        <div class="ans">Sí. Está pensado para usarse en la calle desde el celular. El repartidor ve su ruta ordenada, marca las entregas, registra el pago, los bidones devueltos y cobra por WhatsApp, todo desde el teléfono.</div>
+      </details>
+      <details class="faq">
+        <summary>¿Mis datos están seguros? <span class="plus">+</span></summary>
+        <div class="ans">Totalmente. Tus datos viajan cifrados y cada empresa tiene su información aislada y separada del resto. Solo tú y los usuarios que autorices pueden ver la información de tu distribuidora.</div>
+      </details>
+      <details class="faq">
+        <summary>¿Puedo cambiar de plan cuando quiera? <span class="plus">+</span></summary>
+        <div class="ans">Cuando quieras. Puedes subir o bajar de plan desde tu cuenta y el cambio se aplica de inmediato. Si creces y necesitas más repartidores, los sumas por $5.000/mes cada uno.</div>
+      </details>
+      <details class="faq">
+        <summary>¿Cómo cobro por WhatsApp? <span class="plus">+</span></summary>
+        <div class="ans">Con un clic. Desde el pedido tocas "Cobrar por WhatsApp" y se abre el chat del cliente con el mensaje ya escrito (monto, detalle y datos de pago). Tú solo lo envías. Además puedes personalizar tus propias plantillas.</div>
+      </details>
+      <details class="faq">
+        <summary>¿Hay permanencia mínima? <span class="plus">+</span></summary>
+        <div class="ans">No. No te amarramos con contratos ni permanencia. Pagas mes a mes (o anual con 2 meses gratis) y cancelas cuando quieras. Además partes con 14 días de prueba gratis, sin tarjeta.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="cta-final">
+      <h2>Empieza a ordenar tu distribuidora hoy</h2>
+      <p>Prueba GestionAgua gratis por 14 días. Sin tarjeta, sin instalar nada y sin compromiso. En minutos tienes tu operación bajo control.</p>
+      <a href="https://app.gestionaagua.cl" class="btn btn-primary btn-lg">Empieza gratis hoy</a>
+      <div class="mini">o escríbenos por WhatsApp: <a href="https://wa.me/56945652653" style="color:#fff;text-decoration:underline">+56 9 4565 2653</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo">
+          <svg class="drop" viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="#38bdf8" d="M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2Z"/>
+            <ellipse cx="12" cy="19" rx="3" ry="4" fill="#fff" opacity="0.35"/>
+          </svg>
+          Gestion<b>Agua</b>
+        </a>
+        <p class="foot-about">El software en la nube que ordena tu distribuidora de agua: clientes, pedidos, rutas, cobros por WhatsApp, reportes y stock. Hecho para el rubro del agua en Chile.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Producto</h4>
+        <a href="#funciones">Funciones</a>
+        <a href="#planes">Planes y precios</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="https://app.gestionaagua.cl">Iniciar sesión</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/56945652653">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.2.9 1.6.9 1.9.8.2-.1.4-.5.6-.8.2-.3.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.3.1.7-.1 1.3Z"/></svg>
+          +56 9 4565 2653
+        </a>
+        <a href="mailto:hola@gestionaagua.cl">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          hola@gestionaagua.cl
+        </a>
+        <a href="https://app.gestionaagua.cl" class="btn btn-primary" style="margin-top:14px">Prueba gratis</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 GestionAgua · gestionaagua.cl · Todos los derechos reservados.</span>
+      <span>Hecho con 💧 en Chile</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/56945652653" class="wa-float" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.2.9 1.6.9 1.9.8.2-.1.4-.5.6-.8.2-.3.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.3.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script>
+  // Header sombra al hacer scroll
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Menú móvil
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded', false);
+    })
+  );
+</script>
+</body>
+</html>
