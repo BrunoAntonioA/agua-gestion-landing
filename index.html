@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GestionAgua — Software para distribuidoras y repartos de agua en Chile</title>
-<meta name="description" content="Ordena tus pedidos, rutas y cobros de agua en un solo lugar. Software en la nube para distribuidoras de bidones y botellones: clientes, rutas de reparto, cobro por WhatsApp, reportes y control de stock. Prueba gratis 14 días.">
+<meta name="description" content="Ordena tus pedidos, rutas y cobros de agua en un solo lugar. Software en la nube para distribuidoras de bidones y botellones: clientes, rutas de reparto, cobro por WhatsApp, reportes y control de stock. Prueba gratis 10 días.">
 <link rel="canonical" href="https://gestionaagua.cl/">
 
 <!-- Open Graph -->
@@ -12,14 +12,14 @@
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="GestionAgua">
 <meta property="og:title" content="GestionAgua — Ordena tus pedidos, rutas y cobros de agua">
-<meta property="og:description" content="Software en la nube para distribuidoras de agua en bidones y botellones. Clientes, rutas, cobro por WhatsApp, reportes y stock. Prueba gratis 14 días, sin tarjeta.">
+<meta property="og:description" content="Software en la nube para distribuidoras de agua en bidones y botellones. Clientes, rutas, cobro por WhatsApp, reportes y stock. Prueba gratis 10 días, sin tarjeta.">
 <meta property="og:url" content="https://gestionaagua.cl/">
 <meta property="og:image" content="https://gestionaagua.cl/og.png">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GestionAgua — Software para distribuidoras de agua">
-<meta name="twitter:description" content="Ordena tus pedidos, rutas y cobros de agua en un solo lugar. Prueba gratis 14 días, sin tarjeta.">
+<meta name="twitter:description" content="Ordena tus pedidos, rutas y cobros de agua en un solo lugar. Prueba gratis 10 días, sin tarjeta.">
 <meta name="twitter:image" content="https://gestionaagua.cl/og.png">
 
 <meta name="theme-color" content="#0ea5e9">
@@ -158,35 +158,48 @@
   .bubble.b3{width:26px;height:26px;top:34%;right:40%;animation-delay:3s}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 
-  /* ---------- Mockup celular ---------- */
-  .phone-wrap{display:flex;justify-content:center;position:relative}
-  .phone{
-    width:290px;max-width:78vw;background:#0f2740;border-radius:42px;padding:12px;
-    box-shadow:var(--shadow-lg),0 0 0 2px rgba(15,39,64,.06);position:relative;
-  }
-  .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#0f2740;border-radius:0 0 14px 14px;z-index:3}
-  .phone-screen{background:var(--sky-50);border-radius:31px;overflow:hidden;height:590px;position:relative}
-  .app-top{background:linear-gradient(135deg,var(--sky-500),var(--sky-700));color:#fff;padding:38px 18px 16px;border-radius:0 0 20px 20px}
-  .app-top .app-h{display:flex;align-items:center;justify-content:space-between}
-  .app-top .app-h b{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:6px}
-  .app-top .app-h .av{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
-  .app-top .app-sub{font-size:.78rem;opacity:.9;margin-top:3px}
-  .app-stats{display:flex;gap:8px;margin-top:14px}
-  .app-stat{flex:1;background:rgba(255,255,255,.15);border-radius:12px;padding:9px 10px}
-  .app-stat .n{font-size:1.15rem;font-weight:800;line-height:1}
-  .app-stat .l{font-size:.62rem;opacity:.9;margin-top:3px}
-  .app-body{padding:14px}
-  .app-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--slate-light);margin:2px 0 9px}
-  .app-card{background:#fff;border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 3px 10px -6px rgba(15,39,64,.2);display:flex;align-items:center;gap:11px}
-  .app-card .pin{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;background:var(--sky-100);color:var(--sky-700)}
-  .app-card .info{flex:1;min-width:0}
-  .app-card .info .t{font-size:.82rem;font-weight:700;color:var(--ink)}
-  .app-card .info .d{font-size:.68rem;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .badge{font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .badge.ok{background:#dcfce7;color:#15803d}
-  .badge.wait{background:#fef9c3;color:#a16207}
-  .badge.pay{background:var(--sky-100);color:var(--sky-700)}
-  .app-wa{margin-top:6px;background:#25D366;color:#fff;border-radius:12px;padding:11px;text-align:center;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 6px 14px -6px rgba(37,211,102,.6)}
+  /* ---------- Showcase: app en escritorio + celular ---------- */
+  .showcase{position:relative;width:100%;max-width:540px;margin:0 auto;padding-bottom:26px}
+  .browser{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+  .browser-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#eef4f9;border-bottom:1px solid var(--line)}
+  .browser-bar .cdot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+  .browser-bar .cdot.r{background:#ff5f57}.browser-bar .cdot.y{background:#febc2e}.browser-bar .cdot.g{background:#28c840}
+  .browser-bar .url{flex:1;margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:.72rem;color:var(--slate);padding:6px 12px;display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
+  .browser-bar .url svg{color:var(--sky-500);flex-shrink:0}
+  .browser-body{display:flex;height:398px;background:#f6fafd}
+  .app-side{width:150px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:14px 9px}
+  .side-logo{display:flex;align-items:center;gap:5px;font-weight:800;font-size:.86rem;padding:2px 6px 15px;white-space:nowrap}
+  .side-logo b{color:var(--sky-600)}
+  .app-side nav a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;font-size:.8rem;color:var(--slate);font-weight:500;margin-bottom:1px}
+  .app-side nav a.active{background:var(--sky-50);color:var(--sky-700);font-weight:700}
+  .app-main{flex:1;padding:18px 18px 0;overflow:hidden}
+  .app-main-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+  .app-h2{font-size:1.18rem;font-weight:800}
+  .app-sub2{font-size:.71rem;color:var(--slate);margin-top:3px;max-width:200px;line-height:1.4}
+  .app-newbtn{background:linear-gradient(135deg,var(--sky-500),var(--sky-700));color:#fff;font-size:.72rem;font-weight:700;padding:8px 13px;border-radius:9px;white-space:nowrap;flex-shrink:0;box-shadow:0 6px 14px -6px rgba(2,132,199,.6)}
+  .route-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:11px;box-shadow:0 6px 16px -12px rgba(15,39,64,.35)}
+  .route-top{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+  .route-name{font-weight:800;font-size:.95rem}
+  .route-meta{font-size:.72rem;color:var(--slate);display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+  .chip{font-size:.63rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.4}
+  .chip.blue{background:var(--sky-100);color:var(--sky-700)}
+  .chip.orange{background:#fef3c7;color:#b45309}
+  .chip.green{background:#dcfce7;color:#15803d}
+  .chip.gray{background:#eef2f6;color:#64748b}
+  /* celular sobrepuesto */
+  .mini-phone{position:absolute;right:-6px;bottom:-8px;width:150px;z-index:5;background:#0f2740;border-radius:26px;padding:6px;box-shadow:var(--shadow-lg),0 0 0 1px rgba(15,39,64,.14)}
+  .mini-phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:50px;height:11px;background:#0f2740;border-radius:0 0 9px 9px;z-index:3}
+  .mp-screen{background:var(--sky-50);border-radius:21px;overflow:hidden;height:296px}
+  .mp-top{background:linear-gradient(135deg,var(--sky-500),var(--sky-700));color:#fff;padding:19px 12px 12px}
+  .mp-brand{font-size:.64rem;opacity:.92;display:flex;align-items:center;gap:4px;font-weight:600}
+  .mp-title{font-size:1.02rem;font-weight:800;margin-top:5px}
+  .mp-body{padding:10px}
+  .mp-card{background:#fff;border-radius:11px;padding:9px 10px;margin-bottom:8px;box-shadow:0 3px 9px -6px rgba(15,39,64,.25)}
+  .mp-h{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+  .mp-n{font-weight:800;font-size:.76rem;white-space:nowrap}
+  .mp-d{font-size:.6rem;color:var(--slate)}
+  .mp-chips{display:flex;gap:5px;margin-top:7px}
+  .mp-chips .chip{font-size:.55rem;padding:2px 7px}
 
   /* ---------- Barra de confianza ---------- */
   .trust{background:var(--ink);color:#cfe3f2}
@@ -390,7 +403,7 @@
       <a href="#funciones" class="link">Funciones</a>
       <a href="#planes" class="link">Planes</a>
       <a href="#preguntas" class="link">Preguntas</a>
-      <a href="https://app.gestionaagua.cl" class="btn btn-primary nav-cta">Prueba gratis</a>
+      <a href="https://wa.me/56945652653?text=hola%20buenas%20me%20gustar%C3%ADa%20una%20prueba%20gratis%20de%20la%20aplicaci%C3%B3n." class="btn btn-primary nav-cta">Prueba gratis</a>
     </nav>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -409,7 +422,7 @@
       <h1>Ordena tus pedidos, rutas y cobros de agua en <span class="grad">un solo lugar</span></h1>
       <p class="lead">Deja el cuaderno y el Excel desordenado. GestionAgua te ayuda a vender más, cobrar más rápido y controlar tu stock y tus repartidores, todo desde tu celular.</p>
       <div class="hero-actions">
-        <a href="https://app.gestionaagua.cl" class="btn btn-primary btn-lg">Empieza gratis 14 días</a>
+        <a href="https://wa.me/56945652653?text=hola%20buenas%20me%20gustar%C3%ADa%20una%20prueba%20gratis%20de%20la%20aplicaci%C3%B3n." class="btn btn-primary btn-lg">Empieza gratis 10 días</a>
         <a href="#planes" class="btn btn-secondary btn-lg">Ver planes</a>
       </div>
       <div class="hero-note">
@@ -418,42 +431,74 @@
       </div>
     </div>
 
-    <!-- Mockup celular -->
-    <div class="phone-wrap">
-      <div class="phone" aria-hidden="true">
-        <div class="phone-screen">
-          <div class="app-top">
-            <div class="app-h">
-              <b>💧 Ruta de hoy</b>
-              <span class="av">JP</span>
-            </div>
-            <div class="app-sub">Martes 26 · Repartidor: Juan P.</div>
-            <div class="app-stats">
-              <div class="app-stat"><div class="n">18</div><div class="l">Entregas</div></div>
-              <div class="app-stat"><div class="n">$214k</div><div class="l">Cobrado</div></div>
-              <div class="app-stat"><div class="n">12</div><div class="l">Bidones dev.</div></div>
-            </div>
+    <!-- Mockup: app en escritorio + celular -->
+    <div class="showcase" aria-hidden="true">
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span>
+          <div class="url">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            app.gestionaagua.cl/rutas
           </div>
-          <div class="app-body">
-            <div class="app-label">Próximas entregas</div>
-            <div class="app-card">
-              <span class="pin">📍</span>
-              <div class="info"><div class="t">Rosa Fuentes</div><div class="d">Los Aromos 234 · Maipú</div></div>
-              <span class="badge wait">Pedido</span>
+        </div>
+        <div class="browser-body">
+          <aside class="app-side">
+            <div class="side-logo">💧 Gestion<b>Agua</b></div>
+            <nav>
+              <a class="active">🚚 Rutas</a>
+              <a>📋 Entregas</a>
+              <a>📦 Pedidos</a>
+              <a>👥 Clientes</a>
+              <a>💧 Productos</a>
+              <a>🧾 Costos</a>
+              <a>📊 Reportes</a>
+            </nav>
+          </aside>
+          <main class="app-main">
+            <div class="app-main-head">
+              <div>
+                <div class="app-h2">Rutas</div>
+                <div class="app-sub2">Organiza los pedidos por ruta y ordénalos arrastrando.</div>
+              </div>
+              <span class="app-newbtn">+ Nueva ruta</span>
             </div>
-            <div class="app-card">
-              <span class="pin">📍</span>
-              <div class="info"><div class="t">Almacén Don Lucho</div><div class="d">Pack 4 bidones · Efectivo</div></div>
-              <span class="badge ok">Entregado</span>
+            <div class="route-card">
+              <div class="route-top">
+                <span class="route-name">Ruta 10</span>
+                <span class="chip blue">Todo entregado</span>
+              </div>
+              <div class="route-meta">📅 sábado, 25 de julio de 2026</div>
+              <div class="route-meta">🚚 Prueba Repartidor <span class="chip green">Entregados 1/1</span> <span class="chip gray">Pagados 0/1</span></div>
             </div>
-            <div class="app-card">
-              <span class="pin">📍</span>
-              <div class="info"><div class="t">Marta Soto</div><div class="d">Av. Central 98 · Transferencia</div></div>
-              <span class="badge pay">Pagado</span>
+            <div class="route-card">
+              <div class="route-top">
+                <span class="route-name">Ruta Sur</span>
+                <span class="chip orange">En reparto</span>
+              </div>
+              <div class="route-meta">📅 jueves, 23 de julio de 2026</div>
+              <div class="route-meta">🚚 Prueba Repartidor <span class="chip green">Entregados 1/8</span> <span class="chip gray">Pagados 1/8</span></div>
             </div>
-            <div class="app-wa">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.2.9 1.6.9 1.9.8.2-.1.4-.5.6-.8.2-.3.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.3.1.7-.1 1.3Z"/></svg>
-              Cobrar por WhatsApp
+          </main>
+        </div>
+      </div>
+
+      <!-- Celular encima -->
+      <div class="mini-phone">
+        <div class="mp-screen">
+          <div class="mp-top">
+            <div class="mp-brand">💧 GestionAgua</div>
+            <div class="mp-title">Rutas</div>
+          </div>
+          <div class="mp-body">
+            <div class="mp-card">
+              <div class="mp-h"><span class="mp-n">Ruta 10</span><span class="chip blue">Entregado</span></div>
+              <div class="mp-d">🚚 Prueba Repartidor</div>
+              <div class="mp-chips"><span class="chip green">1/1</span><span class="chip gray">Pagos 0/1</span></div>
+            </div>
+            <div class="mp-card">
+              <div class="mp-h"><span class="mp-n">Ruta Sur</span><span class="chip orange">En reparto</span></div>
+              <div class="mp-d">🚚 Prueba Repartidor</div>
+              <div class="mp-chips"><span class="chip green">1/8</span><span class="chip gray">Pagos 1/8</span></div>
             </div>
           </div>
         </div>
@@ -589,7 +634,7 @@
     <div class="sec-head">
       <span class="eyebrow">Planes y precios</span>
       <h2 class="title">Elige el plan para tu distribuidora</h2>
-      <p>Precios claros en pesos chilenos, facturación mensual. Prueba gratis 14 días, sin tarjeta.</p>
+      <p>Precios claros en pesos chilenos, facturación mensual. Prueba gratis 10 días, sin tarjeta.</p>
     </div>
     <div class="plan-grid">
 
@@ -598,7 +643,7 @@
         <div class="pname">Inicial</div>
         <div class="pdesc">Para partir a ordenar tu reparto sin complicaciones.</div>
         <div class="price"><span class="amt">$25.000</span><span class="per">/mes</span></div>
-        <div class="pnote">14 días gratis · sin tarjeta</div>
+        <div class="pnote">10 días gratis · sin tarjeta</div>
         <ul class="feats">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><b>1 administrador + 1 repartidor</b></span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Hasta <b>500 clientes</b></span></li>
@@ -608,7 +653,7 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>App móvil para el repartidor</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Soporte por correo</span></li>
         </ul>
-        <a href="https://app.gestionaagua.cl" class="btn btn-secondary btn-block">Empezar gratis</a>
+        <a href="https://wa.me/56945652653?text=hola%20buenas%20me%20gustar%C3%ADa%20una%20prueba%20gratis%20de%20la%20aplicaci%C3%B3n." class="btn btn-secondary btn-block">Empezar gratis</a>
       </div>
 
       <!-- Pro (Más popular) -->
@@ -617,7 +662,7 @@
         <div class="pname">Pro</div>
         <div class="pdesc">La opción completa para distribuidoras que están creciendo.</div>
         <div class="price"><span class="amt">$40.000</span><span class="per">/mes</span></div>
-        <div class="pnote">14 días gratis · sin tarjeta</div>
+        <div class="pnote">10 días gratis · sin tarjeta</div>
         <ul class="feats">
           <li class="head">Todo lo de Inicial, más:</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Hasta <b>8 usuarios</b> (varios repartidores/operadores)</span></li>
@@ -630,7 +675,7 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Módulo de costos</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Soporte prioritario por WhatsApp</span></li>
         </ul>
-        <a href="https://app.gestionaagua.cl" class="btn btn-primary btn-block">Empezar gratis</a>
+        <a href="https://wa.me/56945652653?text=hola%20buenas%20me%20gustar%C3%ADa%20una%20prueba%20gratis%20de%20la%20aplicaci%C3%B3n." class="btn btn-primary btn-block">Empezar gratis</a>
       </div>
 
       <!-- Full -->
@@ -638,7 +683,7 @@
         <div class="pname">Full</div>
         <div class="pdesc">Sin límites, para operaciones grandes con varios camiones.</div>
         <div class="price"><span class="amt">$50.000</span><span class="per">/mes</span></div>
-        <div class="pnote">14 días gratis · sin tarjeta</div>
+        <div class="pnote">10 días gratis · sin tarjeta</div>
         <ul class="feats">
           <li class="head">Todo lo de Pro, más:</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><b>Usuarios y repartidores ilimitados</b></span></li>
@@ -649,7 +694,7 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Seguridad y aislamiento de datos por empresa</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Onboarding personalizado y soporte dedicado</span></li>
         </ul>
-        <a href="https://app.gestionaagua.cl" class="btn btn-secondary btn-block">Empezar gratis</a>
+        <a href="https://wa.me/56945652653?text=hola%20buenas%20me%20gustar%C3%ADa%20una%20prueba%20gratis%20de%20la%20aplicaci%C3%B3n." class="btn btn-secondary btn-block">Empezar gratis</a>
       </div>
     </div>
 
@@ -659,7 +704,7 @@
         ¿Necesitas más repartidores? Súmalos por <span class="amt">$5.000/mes</span> c/u.
       </div>
     </div>
-    <p class="billing-note">💙 <b>Paga anual y llévate 2 meses gratis.</b> Todos los planes incluyen 14 días de prueba, sin tarjeta ni permanencia.</p>
+    <p class="billing-note">💙 <b>Paga anual y llévate 2 meses gratis.</b> Todos los planes incluyen 10 días de prueba, sin tarjeta ni permanencia.</p>
   </div>
 </section>
 
@@ -731,7 +776,7 @@
       </details>
       <details class="faq">
         <summary>¿Hay permanencia mínima? <span class="plus">+</span></summary>
-        <div class="ans">No. No te amarramos con contratos ni permanencia. Pagas mes a mes (o anual con 2 meses gratis) y cancelas cuando quieras. Además partes con 14 días de prueba gratis, sin tarjeta.</div>
+        <div class="ans">No. No te amarramos con contratos ni permanencia. Pagas mes a mes (o anual con 2 meses gratis) y cancelas cuando quieras. Además partes con 10 días de prueba gratis, sin tarjeta.</div>
       </details>
     </div>
   </div>
@@ -742,8 +787,8 @@
   <div class="wrap">
     <div class="cta-final">
       <h2>Empieza a ordenar tu distribuidora hoy</h2>
-      <p>Prueba GestionAgua gratis por 14 días. Sin tarjeta, sin instalar nada y sin compromiso. En minutos tienes tu operación bajo control.</p>
-      <a href="https://app.gestionaagua.cl" class="btn btn-primary btn-lg">Empieza gratis hoy</a>
+      <p>Prueba GestionAgua gratis por 10 días. Sin tarjeta, sin instalar nada y sin compromiso. En minutos tienes tu operación bajo control.</p>
+      <a href="https://wa.me/56945652653?text=hola%20buenas%20me%20gustar%C3%ADa%20una%20prueba%20gratis%20de%20la%20aplicaci%C3%B3n." class="btn btn-primary btn-lg">Empieza gratis hoy</a>
       <div class="mini">o escríbenos por WhatsApp: <a href="https://wa.me/56945652653" style="color:#fff;text-decoration:underline">+56 9 4565 2653</a></div>
     </div>
   </div>
@@ -776,11 +821,11 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.2.9 1.6.9 1.9.8.2-.1.4-.5.6-.8.2-.3.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.3.1.7-.1 1.3Z"/></svg>
           +56 9 4565 2653
         </a>
-        <a href="mailto:hola@gestionaagua.cl">
+        <a href="mailto:bruno.aguilar.b@gmail.com">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-          hola@gestionaagua.cl
+          bruno.aguilar.b@gmail.com
         </a>
-        <a href="https://app.gestionaagua.cl" class="btn btn-primary" style="margin-top:14px">Prueba gratis</a>
+        <a href="https://wa.me/56945652653?text=hola%20buenas%20me%20gustar%C3%ADa%20una%20prueba%20gratis%20de%20la%20aplicaci%C3%B3n." class="btn btn-primary" style="margin-top:14px">Prueba gratis</a>
       </div>
     </div>
     <div class="foot-bottom">
