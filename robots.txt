@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gestionaagua.cl/sitemap.xml
+Sitemap: https://www.gestionaagua.cl/sitemap.xml
