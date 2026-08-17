@@ -392,6 +392,10 @@
 
   /* ---------- Testimonios ---------- */
   .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  /* una sola reseña: centrada y más ancha */
+  .test-grid.test-one{grid-template-columns:minmax(0,700px);justify-content:center}
+  .test-one .test{padding:34px 32px}
+  .test-one .quote{font-size:1.12rem}
   .test{
     background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
     box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
@@ -855,31 +859,15 @@
     <div class="sec-head">
       <span class="eyebrow">Historias reales</span>
       <h2 class="title">Distribuidoras que ya se ordenaron</h2>
-      <p>Dueños de todo Chile que dejaron el cuaderno y hoy trabajan más tranquilos.</p>
+      <p>Así lo vive una distribuidora que ya dejó el cuaderno y hoy trabaja más tranquila.</p>
     </div>
-    <div class="test-grid">
+    <div class="test-grid test-one">
       <div class="test">
         <div class="stars">★★★★★</div>
-        <p class="quote">"Antes andaba con el cuaderno para todos lados y siempre se me perdía algún cobro. Ahora el repartidor marca todo desde el celular y yo veo la plata al día. Recuperé como tres horas diarias."</p>
+        <p class="quote">"Muy buena app. La estamos usando actualmente y nos ha ayudado demasiado a agilizar y ordenar nuestros procesos y el flujo de dinero. Además, la empresa tiene muy buen soporte: cualquier duda nos la responden al tiro."</p>
         <div class="who">
-          <span class="av">CM</span>
-          <div><div class="nm">Carlos Muñoz</div><div class="ci">Distribuidora El Manantial · Rancagua</div></div>
-        </div>
-      </div>
-      <div class="test">
-        <div class="stars">★★★★★</div>
-        <p class="quote">"Lo mejor es el cobro por WhatsApp. Aprieto un botón y le llega el mensaje al cliente al tiro. La gente paga mucho más rápido y ya casi no tengo deudores colgados."</p>
-        <div class="who">
-          <span class="av">PV</span>
-          <div><div class="nm">Paola Vega</div><div class="ci">Agua Pura Vega · La Serena</div></div>
-        </div>
-      </div>
-      <div class="test">
-        <div class="stars">★★★★★</div>
-        <p class="quote">"Tengo dos camiones y con el control de carga sé exactamente qué salió y qué volvió cada día. Se acabaron los descuadres de bidones. Para mi negocio fue un antes y un después."</p>
-        <div class="who">
-          <span class="av">JT</span>
-          <div><div class="nm">Jorge Tapia</div><div class="ci">Reparto Aguas del Sur · Puerto Montt</div></div>
+          <span class="av">CR</span>
+          <div><div class="nm">Carla Rodriguez</div><div class="ci">Agua Puquen</div></div>
         </div>
       </div>
     </div>
