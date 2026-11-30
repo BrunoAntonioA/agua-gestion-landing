@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organiza las rutas de reparto de agua | Gestiona Agua</title>
+<meta name="description" content="Arma las rutas de reparto de agua por repartidor, ordena las paradas y ábrelas en Google Maps o Waze. Cada repartidor ve solo su ruta. Prueba gratis.">
+<link rel="canonical" href="https://www.gestionaagua.cl/rutas-de-reparto">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Gestiona Agua">
+<meta property="og:title" content="Rutas de reparto de agua por repartidor">
+<meta property="og:description" content="Arma el recorrido del día, ordénalo arrastrando las paradas y entrégaselo a cada repartidor.">
+<meta property="og:url" content="https://www.gestionaagua.cl/rutas-de-reparto">
+<meta property="og:image" content="https://www.gestionaagua.cl/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.gestionaagua.cl/og.png">
+<meta name="theme-color" content="#0ea5e9">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.gestionaagua.cl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Rutas de reparto",
+          "item": "https://www.gestionaagua.cl/rutas-de-reparto"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cada repartidor ve solo su ruta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Con los roles, cada repartidor entra y ve únicamente las paradas que le tocan ese día. No se mezcla con las rutas de los demás."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo abrir la dirección en Google Maps o Waze?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Desde cada parada abres la dirección en el mapa del celular para llegar sin perder tiempo buscando."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El sistema arma la ruta más corta automáticamente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La optimización automática del recorrido está en desarrollo. Hoy ordenas las paradas a mano arrastrándolas en el orden que prefieras, que para los repartos del barrio funciona muy bien."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="Gestiona Agua inicio">
+      <svg class="drop" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>
+        <path fill="url(#lg)" d="M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2Z"/>
+        <ellipse cx="12" cy="19" rx="3" ry="4" fill="#fff" opacity="0.35"/>
+      </svg>
+      Gestiona <b>Agua</b>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/#funciones" class="link">Funciones</a>
+      <a href="/#planes" class="link">Planes</a>
+      <a href="/#preguntas" class="link">Preguntas</a>
+      <a href="https://app.gestionaagua.cl/registro" class="btn btn-primary nav-cta">Prueba gratis</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<nav class="breadcrumb wrap" aria-label="Migas de pan">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    <li>Rutas de reparto</li>
+  </ol>
+</nav>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Rutas</span>
+    <h1>Organiza las <span class="grad">rutas de reparto</span> por repartidor</h1>
+    <p class="lead">Arma el recorrido del día, ordena las paradas arrastrándolas y entrégaselo a cada repartidor. Menos vueltas, menos tiempo perdido.</p>
+    <div class="hero-actions">
+      <a href="https://app.gestionaagua.cl/registro" class="btn btn-primary btn-lg">Prueba gratis 10 días</a>
+      <a href="/#planes" class="btn btn-secondary btn-lg">Ver planes y precios</a>
+    </div>
+    <p class="hero-note">Sin tarjeta · sin instalar nada · sin permanencia</p>
+  </div>
+</section><section class="section">
+  <div class="wrap prose">
+    <h2>Sin ruta, el repartidor pierde la mañana</h2>
+    <p class="big">Cuando el repartidor sale sin un recorrido claro, improvisa. Da vueltas de más, se salta un cliente, vuelve al mismo sector dos veces y gasta bencina de sobra. El reparto que debía tomar la mañana se estira hasta la tarde.</p>
+    <p>Armar la ruta en la cabeza o anotarla en un papel funciona con pocas entregas. Cuando crecen los clientes, necesitas ordenarlas de verdad y que el repartidor las tenga a mano en el celular.</p>
+  </div>
+</section><section class="section alt">
+  <div class="wrap prose">
+    <h2>La ruta del día, ordenada y en el bolsillo</h2>
+    <p>En Gestiona Agua armas la ruta de cada día y de cada repartidor, agregas los pedidos y ordenas las paradas en el orden que más te conviene. El repartidor la abre en su teléfono y sigue el recorrido parada por parada.</p>
+    <ul class="checks">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Una ruta por día y por repartidor, sin que se mezclen.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Orden de paradas arrastrable: tú decides el recorrido.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Abre cada dirección en Google Maps o Waze con un toque.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Con roles, cada repartidor ve solo su propia ruta.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Marca entregas, pagos y bidones devueltos en la misma parada.</span></li>
+    </ul>
+    <h3>Probado en la calle todos los días</h3>
+    <p>El dueño de Gestiona Agua arma y reparte con estas mismas rutas en su distribuidora: cerca de <strong>40 entregas diarias en 2 rutas</strong>. Si algo no servía en la calle, no quedó en el sistema.</p>
+    <p>La <strong>optimización automática de rutas</strong> está en desarrollo. Por ahora ordenas tú las paradas a mano, que para la mayoría de los repartos es más que suficiente.</p>
+  </div>
+</section><section class="section">
+  <div class="wrap prose">
+    <h2>Una buena ruta es menos bencina y más entregas</h2>
+    <p>El orden del recorrido no es un detalle: es plata. Un repartidor que sigue una ruta pensada gasta menos combustible, da menos vueltas y alcanza a hacer más entregas en la misma mañana. Y como marca cada parada a medida que avanza, tú ves desde la oficina por dónde va sin tener que llamarlo.</p>
+    <p>También te sirve para planificar la semana: puedes separar tus clientes por día y por sector, de modo que cada zona tenga su propio día de reparto. Así no cruzas la ciudad dos veces y tus clientes saben cuándo pasas. Cuando entra un pedido nuevo, lo agregas a la ruta del día que corresponde y queda en el orden que tú decidas.</p>
+    <p>Y si un repartidor falta o sumas uno nuevo, reasignas las paradas en segundos. La ruta deja de vivir en la cabeza de una sola persona y pasa a estar ordenada en un lugar donde todos la encuentran.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="font-size:1.72rem;font-weight:800;margin-bottom:8px">Preguntas frecuentes</h2>
+    <div class="faq-list">
+      <details class="faq"><summary>¿Cada repartidor ve solo su ruta? <span class="plus">+</span></summary><div class="ans">Sí. Con los roles, cada repartidor entra y ve únicamente las paradas que le tocan ese día. No se mezcla con las rutas de los demás.</div></details>
+      <details class="faq"><summary>¿Puedo abrir la dirección en Google Maps o Waze? <span class="plus">+</span></summary><div class="ans">Sí. Desde cada parada abres la dirección en el mapa del celular para llegar sin perder tiempo buscando.</div></details>
+      <details class="faq"><summary>¿El sistema arma la ruta más corta automáticamente? <span class="plus">+</span></summary><div class="ans">La optimización automática del recorrido está en desarrollo. Hoy ordenas las paradas a mano arrastrándolas en el orden que prefieras, que para los repartos del barrio funciona muy bien.</div></details>
+    </div>
+  </div>
+</section><section class="section alt">
+  <div class="wrap prose">
+    <h2>Sigue leyendo</h2>
+    <div class="related">
+      <a href="/control-de-bidones"><b>Control de bidones</b><span>Cuadra la carga del camión en cada ruta.</span></a>
+      <a href="/cobranza-por-whatsapp"><b>Cobranza por WhatsApp</b><span>Cobra en la misma parada, sin olvidar a nadie.</span></a>
+      <a href="/software-reparto-agua"><b>Software de reparto de agua</b><span>Toda tu operación de agua en un solo lugar.</span></a>
+    </div>
+  </div>
+</section><section class="section">
+  <div class="wrap">
+    <div class="cta-final">
+      <h2>Arma tus rutas en minutos</h2>
+      <p>Prueba Gestiona Agua gratis por 10 días y entrégale a cada repartidor su ruta ordenada. Sin tarjeta, sin instalar nada y sin compromiso.</p>
+      <a href="https://app.gestionaagua.cl/registro" class="btn btn-primary btn-lg">Empieza gratis hoy</a>
+      <div class="mini">o escríbenos por WhatsApp: <a href="https://wa.me/56941682843" style="color:#fff;text-decoration:underline">+56 9 4168 2843</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="logo">
+          <svg class="drop" viewBox="0 0 32 32" aria-hidden="true"><path fill="#38bdf8" d="M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2Z"/><ellipse cx="12" cy="19" rx="3" ry="4" fill="#fff" opacity="0.35"/></svg>
+          Gestiona <b>Agua</b>
+        </a>
+        <p class="foot-about">El software en la nube que ordena tu distribuidora de agua: clientes, pedidos, rutas, cobros por WhatsApp, reportes y stock. Hecho para el rubro del agua en Chile.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Producto</h4>
+        <a href="/#funciones">Funciones</a>
+        <a href="/#planes">Planes y precios</a>
+        <a href="/#preguntas">Preguntas frecuentes</a>
+        <a href="https://app.gestionaagua.cl">Iniciar sesión</a>
+      </div>
+      <div class="foot-col">
+        <h4>Soluciones</h4>
+        <a href="/software-reparto-agua">Software de reparto</a>
+        <a href="/control-de-bidones">Control de bidones</a>
+        <a href="/rutas-de-reparto">Rutas de reparto</a>
+        <a href="/cobranza-por-whatsapp">Cobranza por WhatsApp</a>
+        <a href="/sistema-para-purificadora">Para purificadoras</a>
+        <a href="/guias">Guías</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/56941682843"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Z"/></svg>+56 9 4168 2843</a>
+        <a href="mailto:bruno.aguilar.b@gestionaagua.cl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>bruno.aguilar.b@gestionaagua.cl</a>
+        <a href="https://app.gestionaagua.cl/registro" class="btn btn-primary" style="margin-top:14px">Prueba gratis</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Gestiona Agua · www.gestionaagua.cl · Todos los derechos reservados.</span>
+      <span>Hecho con 💧 en Chile</span>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/56941682843" class="wa-float" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.2.9 1.6.9 1.9.8.2-.1.4-.5.6-.8.2-.3.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.3.1.7-.1 1.3Z"/></svg>
+</a>
+<script src="/site.js" defer></script>
+</body>
+</html>

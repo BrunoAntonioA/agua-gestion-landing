@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gestiona Agua — Software para distribuidoras y repartos de agua en Chile</title>
-<meta name="description" content="Ordena tus pedidos, rutas y cobros de agua en un solo lugar. Software en la nube para distribuidoras de bidones y botellones: clientes, rutas de reparto, cobro por WhatsApp, reportes y control de stock. Prueba gratis 10 días.">
+<title>Software para reparto de agua en bidones | Gestiona Agua</title>
+<meta name="description" content="Ordena pedidos, rutas y cobros de tu distribuidora de agua en un solo lugar. Controla bidones, cobra por WhatsApp y prueba gratis 10 días, sin tarjeta.">
 <link rel="canonical" href="https://www.gestionaagua.cl/">
 
 <!-- Open Graph -->
@@ -34,7 +34,7 @@
       "@id": "https://www.gestionaagua.cl/#organization",
       "name": "Gestiona Agua",
       "url": "https://www.gestionaagua.cl/",
-      "logo": "https://www.gestionaagua.cl/og.png",
+      "logo": "https://www.gestionaagua.cl/icon-192.png",
       "description": "Software en la nube para distribuidoras y repartos de agua en bidones y botellones en Chile.",
       "areaServed": "CL",
       "contactPoint": {
@@ -71,18 +71,32 @@
       "applicationCategory": "BusinessApplication",
       "url": "https://www.gestionaagua.cl/",
       "description": "Gestiona clientes, pedidos, rutas de reparto, cobro por WhatsApp, reportes y stock para distribuidoras de agua.",
-      "offers": {
-        "@type": "Offer",
-        "price": "25000",
-        "priceCurrency": "CLP"
-      }
+      "offers": [
+        { "@type": "Offer", "name": "Plan Inicial", "price": "14990", "priceCurrency": "CLP" },
+        { "@type": "Offer", "name": "Plan Pro", "price": "25000", "priceCurrency": "CLP" },
+        { "@type": "Offer", "name": "Plan Full", "price": "40000", "priceCurrency": "CLP" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.gestionaagua.cl/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Necesito instalar algo?", "acceptedAnswer": { "@type": "Answer", "text": "Nada. Gestiona Agua es 100% en la nube: entras desde el navegador de tu celular o computador con tu usuario y contraseña. No ocupas espacio ni tienes que actualizar nada, siempre tienes la última versión." } },
+        { "@type": "Question", "name": "¿Sirve en el celular del repartidor?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, y no hay que descargar ninguna app: es la misma web app y se adapta a cualquier pantalla. El repartidor entra desde el navegador de su celular, ve su ruta ordenada, marca las entregas, registra el pago y los bidones devueltos, y cobra por WhatsApp, todo desde el teléfono." } },
+        { "@type": "Question", "name": "¿Mis datos están seguros?", "acceptedAnswer": { "@type": "Answer", "text": "Totalmente. Tus datos viajan cifrados y cada empresa tiene su información aislada y separada del resto. Solo tú y los usuarios que autorices pueden ver la información de tu distribuidora." } },
+        { "@type": "Question", "name": "¿Puedo cambiar de plan cuando quiera?", "acceptedAnswer": { "@type": "Answer", "text": "Cuando quieras. Puedes subir o bajar de plan desde tu cuenta y el cambio se aplica de inmediato. Si creces y necesitas más repartidores, los sumas por $5.000/mes cada uno." } },
+        { "@type": "Question", "name": "¿Cómo cobro por WhatsApp?", "acceptedAnswer": { "@type": "Answer", "text": "Con un clic. Desde el pedido tocas \"Cobrar por WhatsApp\" y se abre el chat del cliente con el mensaje ya escrito (monto, detalle y datos de pago). Tú solo lo envías. Además puedes personalizar tus propias plantillas." } },
+        { "@type": "Question", "name": "¿Hay permanencia mínima?", "acceptedAnswer": { "@type": "Answer", "text": "No. No te amarramos con contratos ni permanencia. Pagas mes a mes (o anual con 2 meses gratis) y cancelas cuando quieras. Además partes con 10 días de prueba gratis, sin tarjeta." } }
+      ]
     }
   ]
 }
 </script>
 
 <!-- Favicon: gota de agua en SVG inline -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2Z'/%3E%3Cellipse cx='12' cy='19' rx='3' ry='4' fill='%23fff' opacity='0.35'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <style>
   :root{
@@ -440,7 +454,7 @@
 
   /* ---------- Footer ---------- */
   footer{background:var(--ink);color:#a9c3d6;padding:56px 0 28px}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1.1fr 1.2fr;gap:34px;margin-bottom:40px}
   footer .logo{color:#fff}
   footer .logo b{color:var(--sky-300)}
   .foot-about{margin-top:16px;max-width:320px;font-size:.95rem;color:#8fabbf}
@@ -768,6 +782,43 @@
   </div>
 </section>
 
+<!-- ============ SOLUCIONES (enlaces internos SEO) ============ -->
+<section class="sec" style="padding:52px 0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Soluciones</span>
+      <h2 class="title">Todo lo que necesita tu distribuidora de agua</h2>
+      <p>Cada parte de tu operación, explicada en simple. Entra a la que te interese.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:8px">
+      <a href="/software-reparto-agua" style="display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)">
+        <b style="display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px">Software de reparto de agua</b>
+        <span style="color:var(--slate);font-size:.95rem">Pedidos, rutas y cobros de tu reparto en un solo lugar.</span>
+      </a>
+      <a href="/control-de-bidones" style="display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)">
+        <b style="display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px">Control de bidones</b>
+        <span style="color:var(--slate);font-size:.95rem">Cuadra la carga del camión: cargado, entregado y devuelto.</span>
+      </a>
+      <a href="/rutas-de-reparto" style="display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)">
+        <b style="display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px">Rutas de reparto</b>
+        <span style="color:var(--slate);font-size:.95rem">Organiza el recorrido de cada repartidor por día.</span>
+      </a>
+      <a href="/cobranza-por-whatsapp" style="display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)">
+        <b style="display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px">Cobranza por WhatsApp</b>
+        <span style="color:var(--slate);font-size:.95rem">Cobra a tus clientes sin olvidar a nadie.</span>
+      </a>
+      <a href="/sistema-para-purificadora" style="display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)">
+        <b style="display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px">Sistema para purificadoras</b>
+        <span style="color:var(--slate);font-size:.95rem">La gestión completa de tu purificadora de agua.</span>
+      </a>
+      <a href="/guias" style="display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)">
+        <b style="display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px">Guías</b>
+        <span style="color:var(--slate);font-size:.95rem">Consejos para ordenar tu distribuidora y perder menos plata.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PLANES ============ -->
 <section class="sec plans" id="planes">
   <div class="wrap">
@@ -782,7 +833,7 @@
       <div class="plan">
         <div class="pname">Inicial</div>
         <div class="pdesc">Para partir a ordenar tu reparto sin complicaciones.</div>
-        <div class="price"><span class="amt">$25.000</span><span class="per">/mes</span></div>
+        <div class="price"><span class="amt">$14.990</span><span class="per">/mes</span></div>
         <div class="pnote">10 días gratis · sin tarjeta</div>
         <ul class="feats">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><b>1 administrador + 2 repartidores</b></span></li>
@@ -805,7 +856,7 @@
         <span class="tag">⭐ Más popular</span>
         <div class="pname">Pro</div>
         <div class="pdesc">La opción completa para distribuidoras que están creciendo.</div>
-        <div class="price"><span class="amt">$40.000</span><span class="per">/mes</span></div>
+        <div class="price"><span class="amt">$25.000</span><span class="per">/mes</span></div>
         <div class="pnote">10 días gratis · sin tarjeta</div>
         <ul class="feats">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Hasta <b>8 usuarios</b> (repartidores/operadores)</span></li>
@@ -830,7 +881,7 @@
       <div class="plan">
         <div class="pname">Full</div>
         <div class="pdesc">Sin límites, para operaciones grandes con varios camiones.</div>
-        <div class="price"><span class="amt">$50.000</span><span class="per">/mes</span></div>
+        <div class="price"><span class="amt">$40.000</span><span class="per">/mes</span></div>
         <div class="pnote">10 días gratis · sin tarjeta</div>
         <ul class="feats">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span><b>Usuarios y repartidores ilimitados</b></span></li>
@@ -944,6 +995,15 @@
         <a href="#planes">Planes y precios</a>
         <a href="#preguntas">Preguntas frecuentes</a>
         <a href="https://app.gestionaagua.cl">Iniciar sesión</a>
+      </div>
+      <div class="foot-col">
+        <h4>Soluciones</h4>
+        <a href="/software-reparto-agua">Software de reparto</a>
+        <a href="/control-de-bidones">Control de bidones</a>
+        <a href="/rutas-de-reparto">Rutas de reparto</a>
+        <a href="/cobranza-por-whatsapp">Cobranza por WhatsApp</a>
+        <a href="/sistema-para-purificadora">Para purificadoras</a>
+        <a href="/guias">Guías</a>
       </div>
       <div class="foot-col">
         <h4>Contacto</h4>
