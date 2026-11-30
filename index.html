@@ -72,9 +72,9 @@
       "url": "https://www.gestionaagua.cl/",
       "description": "Gestiona clientes, pedidos, rutas de reparto, cobro por WhatsApp, reportes y stock para distribuidoras de agua.",
       "offers": [
-        { "@type": "Offer", "name": "Plan Inicial", "price": "14990", "priceCurrency": "CLP" },
-        { "@type": "Offer", "name": "Plan Pro", "price": "25000", "priceCurrency": "CLP" },
-        { "@type": "Offer", "name": "Plan Full", "price": "40000", "priceCurrency": "CLP" }
+        { "@type": "Offer", "name": "Plan Inicial", "price": "14990", "priceCurrency": "CLP", "priceSpecification": { "@type": "PriceSpecification", "price": "14990", "priceCurrency": "CLP", "valueAddedTaxIncluded": true } },
+        { "@type": "Offer", "name": "Plan Pro", "price": "25000", "priceCurrency": "CLP", "priceSpecification": { "@type": "PriceSpecification", "price": "25000", "priceCurrency": "CLP", "valueAddedTaxIncluded": true } },
+        { "@type": "Offer", "name": "Plan Full", "price": "40000", "priceCurrency": "CLP", "priceSpecification": { "@type": "PriceSpecification", "price": "40000", "priceCurrency": "CLP", "valueAddedTaxIncluded": true } }
       ]
     },
     {
@@ -505,6 +505,57 @@
   @media (max-width:400px){
     .hero-actions .btn{width:100%}
   }
+
+  /* ============ MEJORAS VISUALES ============ */
+  /* Brillo animado en el degradado del título */
+  .hero h1 .grad{
+    background:linear-gradient(120deg,var(--sky-400),var(--sky-600),var(--sky-800),var(--sky-500));
+    background-size:280% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    animation:shine 7s ease-in-out infinite;
+  }
+  @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+  /* Revelado al hacer scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Más burbujas y movimiento en el hero */
+  .bubble.b4{width:64px;height:64px;top:78%;right:48%;animation-delay:.8s}
+  .bubble.b5{width:18px;height:18px;top:20%;right:14%;animation-delay:2.2s}
+  .bubble.b6{width:34px;height:34px;top:50%;right:4%;animation-delay:4.2s}
+
+  /* Pop del icono al pasar sobre una función */
+  .feat .ico{transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s,color .3s}
+  .feat:hover .ico{transform:scale(1.14) rotate(-4deg)}
+
+  /* Glow suave en el plan popular */
+  .plan.pop{animation:glow 3.6s ease-in-out infinite}
+  @keyframes glow{0%,100%{box-shadow:var(--shadow-lg)}50%{box-shadow:0 34px 72px -18px rgba(14,165,233,.55)}}
+
+  /* ---------- Franja de estadísticas con olas ---------- */
+  .stats{position:relative;overflow:hidden;padding:88px 0;color:#fff;
+    background:
+      radial-gradient(900px 380px at 15% 0%,rgba(125,211,252,.35),transparent 60%),
+      linear-gradient(135deg,var(--sky-600),var(--sky-800));
+  }
+  .stats .wrap{position:relative;z-index:2}
+  .stats-wave{position:absolute;left:0;width:100%;height:58px;display:block;z-index:1}
+  .stats-wave.top{top:-1px;color:var(--ink)}
+  .stats-wave.bot{bottom:-1px;color:#fff}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;text-align:center}
+  .stat .num{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:850;letter-spacing:-.02em;line-height:1;
+    background:linear-gradient(180deg,#ffffff,#cfe6fb);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .lab{margin-top:9px;color:rgba(255,255,255,.88);font-size:1rem;font-weight:500}
+  .stats-foot{margin-top:26px;text-align:center;color:rgba(255,255,255,.8);font-size:.92rem}
+  @media (max-width:720px){.stats-grid{grid-template-columns:1fr 1fr;gap:30px}.stats{padding:72px 0}}
+
+  /* Respeto a quien prefiere menos movimiento */
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero h1 .grad,.plan.pop,.bubble{animation:none}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
@@ -537,7 +588,7 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+  <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span><span class="bubble b5"></span><span class="bubble b6"></span>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">💧 Software para distribuidoras de agua</span>
@@ -648,6 +699,21 @@
     </div>
   </div>
 </div>
+
+<!-- ============ ESTADÍSTICAS ============ -->
+<section class="stats" aria-label="Gestiona Agua en números">
+  <svg class="stats-wave top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,0 H1440 V30 C1200,60 1040,10 760,28 C520,44 300,8 0,30 Z"/></svg>
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="num" data-count="3700" data-prefix="+" data-sep="1">+3.700</div><div class="lab">Pedidos gestionados</div></div>
+      <div class="stat"><div class="num" data-count="40">40</div><div class="lab">Entregas al día</div></div>
+      <div class="stat"><div class="num" data-count="2">2</div><div class="lab">Rutas en operación</div></div>
+      <div class="stat"><div class="num" data-count="10" data-suffix=" días">10 días</div><div class="lab">De prueba gratis</div></div>
+    </div>
+    <p class="stats-foot">💧 Números reales de la distribuidora del fundador, que usa Gestiona Agua todos los días.</p>
+  </div>
+  <svg class="stats-wave bot" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,60 H1440 V30 C1200,0 1040,50 760,32 C520,16 300,52 0,30 Z"/></svg>
+</section>
 
 <!-- ============ PROBLEMA → SOLUCIÓN ============ -->
 <section class="sec">
@@ -825,7 +891,7 @@
     <div class="sec-head">
       <span class="eyebrow">Planes y precios</span>
       <h2 class="title">Elige el plan para tu distribuidora</h2>
-      <p>Precios claros en pesos chilenos, facturación mensual. Prueba gratis 10 días, sin tarjeta.</p>
+      <p>Precios claros en pesos chilenos, <b>IVA incluido</b>. Facturación mensual. Prueba gratis 10 días, sin tarjeta.</p>
     </div>
     <div class="plan-grid">
 
@@ -900,7 +966,7 @@
         ¿Necesitas más repartidores? Súmalos por <span class="amt">$5.000/mes</span> c/u.
       </div>
     </div>
-    <p class="billing-note">💙 <b>Paga anual y llévate 2 meses gratis.</b> Todos los planes incluyen 10 días de prueba, sin tarjeta ni permanencia.</p>
+    <p class="billing-note">💙 <b>Paga anual y llévate 2 meses gratis.</b> Todos los planes incluyen 10 días de prueba, sin tarjeta ni permanencia. Valores con IVA incluido.</p>
   </div>
 </section>
 
@@ -1064,6 +1130,65 @@
       burger.setAttribute('aria-expanded', false);
     })
   );
+
+  // ---------- Revelado al hacer scroll ----------
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    // Escalonado dentro de las grillas
+    ['.feat-grid', '.plan-grid', '.test-grid', '.steps-grid', '.ps-grid', '.stats-grid'].forEach(function (g) {
+      document.querySelectorAll(g).forEach(function (grid) {
+        Array.prototype.forEach.call(grid.children, function (ch, i) {
+          ch.style.transitionDelay = Math.min(i * 85, 420) + 'ms';
+        });
+      });
+    });
+    var els = document.querySelectorAll('.sec-head, .feat, .plan, .test, .ps-card, .step, .route-card, .stat, .cta-final');
+    els.forEach(function (el) { el.classList.add('reveal'); });
+    var reveal = function (el) { el.classList.add('in'); };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) {
+      // Revela de inmediato lo que ya está visible al cargar
+      var r = el.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 800) && r.bottom > 0) { reveal(el); }
+      else { io.observe(el); }
+    });
+    // Failsafe: si algo impide el observer, nada queda oculto
+    setTimeout(function () { els.forEach(reveal); }, 4000);
+  })();
+
+  // ---------- Contadores de la franja de estadísticas ----------
+  (function () {
+    var band = document.querySelector('.stats');
+    if (!band || !('IntersectionObserver' in window)) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fmt = function (n, sep) { return sep ? n.toLocaleString('es-CL') : String(n); };
+    var run = function () {
+      document.querySelectorAll('.stat .num[data-count]').forEach(function (el) {
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var pre = el.getAttribute('data-prefix') || '';
+        var suf = el.getAttribute('data-suffix') || '';
+        var sep = el.getAttribute('data-sep') === '1';
+        if (reduce) { el.textContent = pre + fmt(target, sep) + suf; return; }
+        var start = null, dur = 1500;
+        requestAnimationFrame(function step(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = pre + fmt(Math.round(target * eased), sep) + suf;
+          if (p < 1) requestAnimationFrame(step);
+        });
+      });
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { run(); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(band);
+  })();
 </script>
 </body>
 </html>
